@@ -84,6 +84,25 @@ git clone -b md https://github.com/lijigang/ljg-skills.git ~/.claude/plugins/ljg
 | **ljg-paper-flow** | ljg-paper → ljg-card -c | 读论文 + 做漫画卡片一气呵成 |
 | **ljg-word-flow** | ljg-word → ljg-card -i | 单词深度分析 + 信息图卡片一气呵成 |
 
+## 实用脚本
+
+### 小红书关键词笔记采集（合规模式）
+
+仓库内置脚本：`scripts/xiaohongshu_keyword_notes.py`
+
+特点：
+- 需要你在浏览器里手动登录（不绕过风控/验证码）
+- 仅采集搜索结果页可见的公开元数据（标题、链接、作者、点赞文本）
+- 导出为 CSV，便于后续清洗分析
+
+使用：
+
+```bash
+pip install playwright
+playwright install chromium
+python scripts/xiaohongshu_keyword_notes.py "你的关键词" --limit 100 --output output/xhs.csv
+```
+
 ## 输出格式
 
 技能提供两种输出格式，通过不同 branch 安装，功能完全相同：
